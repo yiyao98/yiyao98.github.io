@@ -1,0 +1,1277 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-03T02:16:33.401922+00:00",
+  "design": {
+    "storms": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004
+    ],
+    "training_seed": 1,
+    "policies": [
+      "reference",
+      "joint_hard_both",
+      "fuel_hard_both"
+    ],
+    "selection": "First five development storm IDs, fixed before this descriptive audit; no best-storm or best-seed selection.",
+    "n_episodes": 15,
+    "scope": "Descriptive behavior audit, not an independent confirmation test."
+  },
+  "episodes": [
+    {
+      "storm_seed": 20000,
+      "policy": "reference",
+      "training_seed": 1,
+      "metrics": {
+        "J": 109431.34989652,
+        "J0": 301668.16156459,
+        "E": 192236.81166807,
+        "sumB": 192236.81166807,
+        "L": 932.95817873,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 1537.32378088,
+        "dark_high_h": 143.26602536,
+        "worst_high_h": 13.32969322,
+        "fuel_dark": 7710.43842881,
+        "fuel_outages": 85,
+        "truck_h": 1.54035147,
+        "fuel_truck_h": 3.37124867,
+        "installs": 53,
+        "removals": 31,
+        "cross": 39,
+        "n_assign": 53,
+        "n_decisions": 327,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 1823.85583161,
+      "high_dark_h": 143.26602536,
+      "fuel_outages": 85,
+      "fuel_dark_weighted_h": 128.50730715,
+      "fuel_dark_priority1_weighted_h": 17.12753644,
+      "fuel_dark_ordinary_h": 111.37977071,
+      "positive_fuel_interruption_spells": 85,
+      "mean_interruption_min": 82.65102319,
+      "median_interruption_min": 20.47325273,
+      "max_interruption_min": 1042.8241143,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 53,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 274,
+          "n_different": 0
+        }
+      },
+      "checkpoint": null,
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20000,
+      "policy": "joint_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 106534.8193818,
+        "J0": 301668.16156459,
+        "E": 195133.34218279,
+        "sumB": 195133.34218279,
+        "L": 935.95952378,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 1489.10763781,
+        "dark_high_h": 143.23634261,
+        "worst_high_h": 13.48061361,
+        "fuel_dark": 4800.81106593,
+        "fuel_outages": 102,
+        "truck_h": 1.56341005,
+        "fuel_truck_h": 2.62311173,
+        "installs": 53,
+        "removals": 31,
+        "cross": 41,
+        "n_assign": 53,
+        "n_decisions": 330,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 1775.58032303,
+      "high_dark_h": 143.23634261,
+      "fuel_outages": 102,
+      "fuel_dark_weighted_h": 80.01351777,
+      "fuel_dark_priority1_weighted_h": 16.82494397,
+      "fuel_dark_ordinary_h": 63.1885738,
+      "positive_fuel_interruption_spells": 102,
+      "mean_interruption_min": 40.46875791,
+      "median_interruption_min": 12.96257609,
+      "max_interruption_min": 301.70905088,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 53,
+          "n_different": 8
+        },
+        "fuel": {
+          "n": 277,
+          "n_different": 50
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/joint_hard_both_seed1/policy.pkl",
+        "sha256": "80dfcdcfa8bdd2399fae5139c2864b5cea207f4d6506ffe43206753e0e4515c5",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20000,
+      "policy": "fuel_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 106108.24946938,
+        "J0": 301668.16156459,
+        "E": 195559.9120952,
+        "sumB": 195559.9120952,
+        "L": 932.95817873,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 1481.13277072,
+        "dark_high_h": 143.66902688,
+        "worst_high_h": 13.35731113,
+        "fuel_dark": 4387.33800167,
+        "fuel_outages": 106,
+        "truck_h": 1.54035147,
+        "fuel_truck_h": 2.93797547,
+        "installs": 53,
+        "removals": 31,
+        "cross": 39,
+        "n_assign": 53,
+        "n_decisions": 276,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 1768.47082449,
+      "high_dark_h": 143.66902688,
+      "fuel_outages": 106,
+      "fuel_dark_weighted_h": 73.12230003,
+      "fuel_dark_priority1_weighted_h": 18.336541,
+      "fuel_dark_ordinary_h": 54.78575903,
+      "positive_fuel_interruption_spells": 106,
+      "mean_interruption_min": 34.47053171,
+      "median_interruption_min": 14.32914069,
+      "max_interruption_min": 283.82603669,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 53,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 276,
+          "n_different": 87
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/fuel_hard_both_seed1/policy.pkl",
+        "sha256": "3f52829746283bc896e073589eceaa0a3cc4c57a3e08dca0e3c4837be3b04a2f",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20001,
+      "policy": "reference",
+      "training_seed": 1,
+      "metrics": {
+        "J": 218684.53206877,
+        "J0": 515429.66262953,
+        "E": 296745.13056076,
+        "sumB": 296745.13056076,
+        "L": 644.03023663,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 2882.20389824,
+        "dark_high_h": 381.26915145,
+        "worst_high_h": 55.44432475,
+        "fuel_dark": 8343.50535113,
+        "fuel_outages": 168,
+        "truck_h": 0.60068125,
+        "fuel_truck_h": 2.48931821,
+        "installs": 28,
+        "removals": 4,
+        "cross": 17,
+        "n_assign": 28,
+        "n_decisions": 306,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 3644.74220115,
+      "high_dark_h": 381.26915145,
+      "fuel_outages": 168,
+      "fuel_dark_weighted_h": 139.05842252,
+      "fuel_dark_priority1_weighted_h": 124.54323414,
+      "fuel_dark_ordinary_h": 14.51518837,
+      "positive_fuel_interruption_spells": 168,
+      "mean_interruption_min": 20.01057134,
+      "median_interruption_min": 12.32876149,
+      "max_interruption_min": 870.91130246,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 28,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 278,
+          "n_different": 0
+        }
+      },
+      "checkpoint": null,
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20001,
+      "policy": "joint_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 219592.49094808,
+        "J0": 515429.66262953,
+        "E": 295837.17168144,
+        "sumB": 295837.17168145,
+        "L": 622.58596442,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 2886.58218999,
+        "dark_high_h": 386.64632957,
+        "worst_high_h": 55.26014429,
+        "fuel_dark": 9294.09531819,
+        "fuel_outages": 187,
+        "truck_h": 0.5385635,
+        "fuel_truck_h": 2.80705417,
+        "installs": 28,
+        "removals": 4,
+        "cross": 20,
+        "n_assign": 28,
+        "n_decisions": 304,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 3659.87484913,
+      "high_dark_h": 386.64632957,
+      "fuel_outages": 187,
+      "fuel_dark_weighted_h": 154.90158864,
+      "fuel_dark_priority1_weighted_h": 141.3912638,
+      "fuel_dark_ordinary_h": 13.51032484,
+      "positive_fuel_interruption_spells": 187,
+      "mean_interruption_min": 19.45692388,
+      "median_interruption_min": 14.52353931,
+      "max_interruption_min": 810.61949035,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 28,
+          "n_different": 12
+        },
+        "fuel": {
+          "n": 276,
+          "n_different": 42
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/joint_hard_both_seed1/policy.pkl",
+        "sha256": "80dfcdcfa8bdd2399fae5139c2864b5cea207f4d6506ffe43206753e0e4515c5",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20001,
+      "policy": "fuel_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 220074.77952634,
+        "J0": 515429.66262953,
+        "E": 295354.88310319,
+        "sumB": 295354.88310319,
+        "L": 644.03023663,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 2889.35387671,
+        "dark_high_h": 389.2795577,
+        "worst_high_h": 55.24199207,
+        "fuel_dark": 9733.7528087,
+        "fuel_outages": 181,
+        "truck_h": 0.60068125,
+        "fuel_truck_h": 3.0014457,
+        "installs": 28,
+        "removals": 4,
+        "cross": 17,
+        "n_assign": 28,
+        "n_decisions": 276,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 3667.91299211,
+      "high_dark_h": 389.2795577,
+      "fuel_outages": 181,
+      "fuel_dark_weighted_h": 162.22921348,
+      "fuel_dark_priority1_weighted_h": 148.57445289,
+      "fuel_dark_ordinary_h": 13.65476059,
+      "positive_fuel_interruption_spells": 181,
+      "mean_interruption_min": 20.94350659,
+      "median_interruption_min": 15.29464509,
+      "max_interruption_min": 819.28563541,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 28,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 276,
+          "n_different": 47
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/fuel_hard_both_seed1/policy.pkl",
+        "sha256": "3f52829746283bc896e073589eceaa0a3cc4c57a3e08dca0e3c4837be3b04a2f",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20002,
+      "policy": "reference",
+      "training_seed": 1,
+      "metrics": {
+        "J": 149351.53224171,
+        "J0": 353591.86062043,
+        "E": 204240.32837872,
+        "sumB": 204240.32837872,
+        "L": 808.56322733,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 2118.91993366,
+        "dark_high_h": 185.13613519,
+        "worst_high_h": 31.71802521,
+        "fuel_dark": 5930.15043599,
+        "fuel_outages": 118,
+        "truck_h": 1.73725841,
+        "fuel_truck_h": 3.72730425,
+        "installs": 52,
+        "removals": 29,
+        "cross": 29,
+        "n_assign": 52,
+        "n_decisions": 326,
+        "n_dark0": 80
+      },
+      "weighted_dark_h": 2489.19220403,
+      "high_dark_h": 185.13613519,
+      "fuel_outages": 118,
+      "fuel_dark_weighted_h": 98.8358406,
+      "fuel_dark_priority1_weighted_h": 62.10750412,
+      "fuel_dark_ordinary_h": 36.72833648,
+      "positive_fuel_interruption_spells": 118,
+      "mean_interruption_min": 29.20212094,
+      "median_interruption_min": 12.00941676,
+      "max_interruption_min": 403.22005041,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 52,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 274,
+          "n_different": 0
+        }
+      },
+      "checkpoint": null,
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20002,
+      "policy": "joint_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 149861.5397083,
+        "J0": 353591.86062043,
+        "E": 203730.32091213,
+        "sumB": 203730.32091213,
+        "L": 796.7158997,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 2115.25801256,
+        "dark_high_h": 191.21715795,
+        "worst_high_h": 31.76239718,
+        "fuel_dark": 6458.98758827,
+        "fuel_outages": 98,
+        "truck_h": 1.64079602,
+        "fuel_truck_h": 3.39224586,
+        "installs": 52,
+        "removals": 29,
+        "cross": 41,
+        "n_assign": 52,
+        "n_decisions": 326,
+        "n_dark0": 80
+      },
+      "weighted_dark_h": 2497.69232847,
+      "high_dark_h": 191.21715795,
+      "fuel_outages": 98,
+      "fuel_dark_weighted_h": 107.64979314,
+      "fuel_dark_priority1_weighted_h": 80.50897622,
+      "fuel_dark_ordinary_h": 27.14081692,
+      "positive_fuel_interruption_spells": 98,
+      "mean_interruption_min": 33.04723,
+      "median_interruption_min": 11.28958395,
+      "max_interruption_min": 1132.57194674,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 52,
+          "n_different": 23
+        },
+        "fuel": {
+          "n": 274,
+          "n_different": 40
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/joint_hard_both_seed1/policy.pkl",
+        "sha256": "80dfcdcfa8bdd2399fae5139c2864b5cea207f4d6506ffe43206753e0e4515c5",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20002,
+      "policy": "fuel_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 148803.24231898,
+        "J0": 353591.86062043,
+        "E": 204788.61830145,
+        "sumB": 204788.61830145,
+        "L": 808.56322733,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 2112.41545148,
+        "dark_high_h": 183.81929358,
+        "worst_high_h": 31.71802521,
+        "fuel_dark": 5381.86051326,
+        "fuel_outages": 152,
+        "truck_h": 1.73725841,
+        "fuel_truck_h": 3.8659244,
+        "installs": 52,
+        "removals": 29,
+        "cross": 29,
+        "n_assign": 52,
+        "n_decisions": 272,
+        "n_dark0": 80
+      },
+      "weighted_dark_h": 2480.05403865,
+      "high_dark_h": 183.81929358,
+      "fuel_outages": 152,
+      "fuel_dark_weighted_h": 89.69767522,
+      "fuel_dark_priority1_weighted_h": 58.15697931,
+      "fuel_dark_ordinary_h": 31.54069591,
+      "positive_fuel_interruption_spells": 152,
+      "mean_interruption_min": 20.10250882,
+      "median_interruption_min": 11.59415917,
+      "max_interruption_min": 387.33850105,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 52,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 272,
+          "n_different": 60
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/fuel_hard_both_seed1/policy.pkl",
+        "sha256": "3f52829746283bc896e073589eceaa0a3cc4c57a3e08dca0e3c4837be3b04a2f",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20003,
+      "policy": "reference",
+      "training_seed": 1,
+      "metrics": {
+        "J": 108525.11841224,
+        "J0": 311522.55222821,
+        "E": 202997.43381597,
+        "sumB": 202997.43381597,
+        "L": 524.35498414,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 1784.80881988,
+        "dark_high_h": 11.97157683,
+        "worst_high_h": 1.19431149,
+        "fuel_dark": 11825.45384338,
+        "fuel_outages": 66,
+        "truck_h": 0.74285748,
+        "fuel_truck_h": 3.5930809,
+        "installs": 31,
+        "removals": 7,
+        "cross": 17,
+        "n_assign": 31,
+        "n_decisions": 304,
+        "n_dark0": 78
+      },
+      "weighted_dark_h": 1808.75197354,
+      "high_dark_h": 11.97157683,
+      "fuel_outages": 66,
+      "fuel_dark_weighted_h": 197.09089739,
+      "fuel_dark_priority1_weighted_h": 0,
+      "fuel_dark_ordinary_h": 197.09089739,
+      "positive_fuel_interruption_spells": 66,
+      "mean_interruption_min": 179.17354308,
+      "median_interruption_min": 190.61871462,
+      "max_interruption_min": 999.80706575,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 31,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 273,
+          "n_different": 0
+        }
+      },
+      "checkpoint": null,
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20003,
+      "policy": "joint_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 102287.48317403,
+        "J0": 311522.55222821,
+        "E": 209235.06905418,
+        "sumB": 209235.06905418,
+        "L": 527.09576848,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 1680.77778987,
+        "dark_high_h": 12.00679818,
+        "worst_high_h": 1.16975977,
+        "fuel_dark": 5586.77497451,
+        "fuel_outages": 59,
+        "truck_h": 0.76525597,
+        "fuel_truck_h": 2.80824905,
+        "installs": 31,
+        "removals": 7,
+        "cross": 18,
+        "n_assign": 31,
+        "n_decisions": 307,
+        "n_dark0": 78
+      },
+      "weighted_dark_h": 1704.79138623,
+      "high_dark_h": 12.00679818,
+      "fuel_outages": 59,
+      "fuel_dark_weighted_h": 93.11291624,
+      "fuel_dark_priority1_weighted_h": 0.1257866,
+      "fuel_dark_ordinary_h": 92.98712965,
+      "positive_fuel_interruption_spells": 59,
+      "mean_interruption_min": 94.60582221,
+      "median_interruption_min": 15.47551545,
+      "max_interruption_min": 1028.96265564,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 31,
+          "n_different": 5
+        },
+        "fuel": {
+          "n": 276,
+          "n_different": 84
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/joint_hard_both_seed1/policy.pkl",
+        "sha256": "80dfcdcfa8bdd2399fae5139c2864b5cea207f4d6506ffe43206753e0e4515c5",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20003,
+      "policy": "fuel_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 102092.98623351,
+        "J0": 311522.55222821,
+        "E": 209429.56599471,
+        "sumB": 209429.56599471,
+        "L": 524.35498414,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 1674.41085119,
+        "dark_high_h": 13.56945968,
+        "worst_high_h": 1.19431149,
+        "fuel_dark": 5393.32166464,
+        "fuel_outages": 113,
+        "truck_h": 0.74285748,
+        "fuel_truck_h": 3.13603109,
+        "installs": 31,
+        "removals": 7,
+        "cross": 17,
+        "n_assign": 31,
+        "n_decisions": 275,
+        "n_dark0": 78
+      },
+      "weighted_dark_h": 1701.54977056,
+      "high_dark_h": 13.56945968,
+      "fuel_outages": 113,
+      "fuel_dark_weighted_h": 89.88869441,
+      "fuel_dark_priority1_weighted_h": 4.79364856,
+      "fuel_dark_ordinary_h": 85.09504585,
+      "positive_fuel_interruption_spells": 113,
+      "mean_interruption_min": 46.03164356,
+      "median_interruption_min": 14.91231559,
+      "max_interruption_min": 642.27705596,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 31,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 275,
+          "n_different": 69
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/fuel_hard_both_seed1/policy.pkl",
+        "sha256": "3f52829746283bc896e073589eceaa0a3cc4c57a3e08dca0e3c4837be3b04a2f",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20004,
+      "policy": "reference",
+      "training_seed": 1,
+      "metrics": {
+        "J": 282300.24271653,
+        "J0": 573840.83003137,
+        "E": 291540.58731484,
+        "sumB": 291540.58731484,
+        "L": 619.31280434,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 3492.45500415,
+        "dark_high_h": 606.27452056,
+        "worst_high_h": 59.36009755,
+        "fuel_dark": 11143.21819802,
+        "fuel_outages": 7,
+        "truck_h": 0.58390667,
+        "fuel_truck_h": 2.17636322,
+        "installs": 29,
+        "removals": 5,
+        "cross": 17,
+        "n_assign": 29,
+        "n_decisions": 308,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 4705.00404528,
+      "high_dark_h": 606.27452056,
+      "fuel_outages": 7,
+      "fuel_dark_weighted_h": 185.7203033,
+      "fuel_dark_priority1_weighted_h": 156.23034687,
+      "fuel_dark_ordinary_h": 29.48995643,
+      "positive_fuel_interruption_spells": 7,
+      "mean_interruption_min": 699.14347476,
+      "median_interruption_min": 523.8635143,
+      "max_interruption_min": 3070.96416795,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 29,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 279,
+          "n_different": 0
+        }
+      },
+      "checkpoint": null,
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20004,
+      "policy": "joint_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 278578.34755503,
+        "J0": 573840.83003137,
+        "E": 295262.48247634,
+        "sumB": 295262.48247634,
+        "L": 561.38639031,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 3463.48172941,
+        "dark_high_h": 589.74536492,
+        "worst_high_h": 59.09288596,
+        "fuel_dark": 7622.42743694,
+        "fuel_outages": 216,
+        "truck_h": 0.43525763,
+        "fuel_truck_h": 1.82392432,
+        "installs": 27,
+        "removals": 3,
+        "cross": 15,
+        "n_assign": 27,
+        "n_decisions": 307,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 4642.97245925,
+      "high_dark_h": 589.74536492,
+      "fuel_outages": 216,
+      "fuel_dark_weighted_h": 127.04045728,
+      "fuel_dark_priority1_weighted_h": 109.74369324,
+      "fuel_dark_ordinary_h": 17.29676404,
+      "positive_fuel_interruption_spells": 216,
+      "mean_interruption_min": 14.96610976,
+      "median_interruption_min": 10.26621549,
+      "max_interruption_min": 539.305696,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 27,
+          "n_different": 17
+        },
+        "fuel": {
+          "n": 280,
+          "n_different": 55
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/joint_hard_both_seed1/policy.pkl",
+        "sha256": "80dfcdcfa8bdd2399fae5139c2864b5cea207f4d6506ffe43206753e0e4515c5",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    },
+    {
+      "storm_seed": 20004,
+      "policy": "fuel_hard_both",
+      "training_seed": 1,
+      "metrics": {
+        "J": 279095.74882722,
+        "J0": 573840.83003137,
+        "E": 294745.08120414,
+        "sumB": 294745.08120414,
+        "L": 619.31280434,
+        "F": 0.0,
+        "n_futile": 0,
+        "dark_all_h": 3459.56996334,
+        "dark_high_h": 596.01292523,
+        "worst_high_h": 59.36009755,
+        "fuel_dark": 7938.72430871,
+        "fuel_outages": 219,
+        "truck_h": 0.58390667,
+        "fuel_truck_h": 2.10667289,
+        "installs": 29,
+        "removals": 5,
+        "cross": 17,
+        "n_assign": 29,
+        "n_decisions": 279,
+        "n_dark0": 82
+      },
+      "weighted_dark_h": 4651.59581379,
+      "high_dark_h": 596.01292523,
+      "fuel_outages": 219,
+      "fuel_dark_weighted_h": 132.31207181,
+      "fuel_dark_priority1_weighted_h": 125.44556086,
+      "fuel_dark_ordinary_h": 6.86651095,
+      "positive_fuel_interruption_spells": 219,
+      "mean_interruption_min": 13.33745148,
+      "median_interruption_min": 11.29911329,
+      "max_interruption_min": 369.88844605,
+      "divergence_counts": {
+        "dispatch": {
+          "n": 29,
+          "n_different": 0
+        },
+        "fuel": {
+          "n": 279,
+          "n_different": 66
+        }
+      },
+      "checkpoint": {
+        "path": "outputs/recovery_stage_cd_2026-11-22/runs/fuel_hard_both_seed1/policy.pkl",
+        "sha256": "3f52829746283bc896e073589eceaa0a3cc4c57a3e08dca0e3c4837be3b04a2f",
+        "training_seed": 1,
+        "iteration": 200
+      },
+      "saved_evaluation_exact_match": true
+    }
+  ],
+  "aggregate": {
+    "reference": {
+      "weighted_dark_h": 2894.30925112,
+      "high_dark_h": 265.58348188,
+      "fuel_outages": 88.8,
+      "fuel_dark_weighted_h": 149.84255419,
+      "fuel_dark_priority1_weighted_h": 72.00172431,
+      "fuel_dark_ordinary_h": 77.84082988,
+      "positive_fuel_interruption_spells": 88.8,
+      "mean_positive_interruption_min": 68.8117599,
+      "median_positive_interruption_min": 12.32876149,
+      "max_positive_interruption_min": 3070.96416795,
+      "divergence": {
+        "dispatch": {
+          "n": 193,
+          "n_different": 0,
+          "fraction": 0.0
+        },
+        "fuel": {
+          "n": 1378,
+          "n_different": 0,
+          "fraction": 0.0
+        }
+      },
+      "weighted_dark_change_h": 0.0,
+      "fuel_dark_change_pct": 0.0
+    },
+    "joint_hard_both": {
+      "weighted_dark_h": 2856.18226922,
+      "high_dark_h": 264.57039865,
+      "fuel_outages": 132.4,
+      "fuel_dark_weighted_h": 112.54365461,
+      "fuel_dark_priority1_weighted_h": 69.71893276,
+      "fuel_dark_ordinary_h": 42.82472185,
+      "positive_fuel_interruption_spells": 132.4,
+      "mean_positive_interruption_min": 29.93853449,
+      "median_positive_interruption_min": 11.28958395,
+      "max_positive_interruption_min": 1132.57194674,
+      "divergence": {
+        "dispatch": {
+          "n": 191,
+          "n_different": 65,
+          "fraction": 0.34031414
+        },
+        "fuel": {
+          "n": 1383,
+          "n_different": 271,
+          "fraction": 0.19595083
+        }
+      },
+      "weighted_dark_change_h": -38.1269819,
+      "fuel_dark_change_pct": -24.89206072
+    },
+    "fuel_hard_both": {
+      "weighted_dark_h": 2853.91668792,
+      "high_dark_h": 265.27005261,
+      "fuel_outages": 154.2,
+      "fuel_dark_weighted_h": 109.44999099,
+      "fuel_dark_priority1_weighted_h": 71.06143652,
+      "fuel_dark_ordinary_h": 38.38855447,
+      "positive_fuel_interruption_spells": 154.2,
+      "mean_positive_interruption_min": 24.15396886,
+      "median_positive_interruption_min": 11.59415917,
+      "max_positive_interruption_min": 819.28563541,
+      "divergence": {
+        "dispatch": {
+          "n": 193,
+          "n_different": 0,
+          "fraction": 0.0
+        },
+        "fuel": {
+          "n": 1378,
+          "n_different": 329,
+          "fraction": 0.23875181
+        }
+      },
+      "weighted_dark_change_h": -40.3925632,
+      "fuel_dark_change_pct": -26.95667023
+    }
+  },
+  "paired": [
+    {
+      "storm_seed": 20000,
+      "reference_weighted_dark_h": 1823.85583161,
+      "joint_weighted_dark_h": 1775.58032303,
+      "fuel_weighted_dark_h": 1768.47082449,
+      "joint_change_h": -48.27550858,
+      "fuel_change_h": -55.38500712
+    },
+    {
+      "storm_seed": 20001,
+      "reference_weighted_dark_h": 3644.74220115,
+      "joint_weighted_dark_h": 3659.87484913,
+      "fuel_weighted_dark_h": 3667.91299211,
+      "joint_change_h": 15.13264799,
+      "fuel_change_h": 23.17079096
+    },
+    {
+      "storm_seed": 20002,
+      "reference_weighted_dark_h": 2489.19220403,
+      "joint_weighted_dark_h": 2497.69232847,
+      "fuel_weighted_dark_h": 2480.05403865,
+      "joint_change_h": 8.50012444,
+      "fuel_change_h": -9.13816538
+    },
+    {
+      "storm_seed": 20003,
+      "reference_weighted_dark_h": 1808.75197354,
+      "joint_weighted_dark_h": 1704.79138623,
+      "fuel_weighted_dark_h": 1701.54977056,
+      "joint_change_h": -103.9605873,
+      "fuel_change_h": -107.20220298
+    },
+    {
+      "storm_seed": 20004,
+      "reference_weighted_dark_h": 4705.00404528,
+      "joint_weighted_dark_h": 4642.97245925,
+      "fuel_weighted_dark_h": 4651.59581379,
+      "joint_change_h": -62.03158603,
+      "fuel_change_h": -53.40823149
+    }
+  ],
+  "examples": {
+    "first_fuel_divergence": {
+      "storm_seed": 20000,
+      "policy": "joint_hard_both",
+      "t": 121.01465026,
+      "kind": "fuel",
+      "vehicle": 0,
+      "selected": 13,
+      "selected_label": "G14 · DT_SIG_052",
+      "selected_signal_index": 51,
+      "candidates": [
+        {
+          "id": 13,
+          "label": "G14 · DT_SIG_052",
+          "signal_id": "DT_SIG_052",
+          "signal_index": 51,
+          "x": 307.7207131,
+          "y": -13.25280867,
+          "score": 1.55135322,
+          "probability": 0.53523082,
+          "travel_min": 1.16962219,
+          "remaining_fuel_min": 273.50029513,
+          "etr_remaining_min": 2509.22760161,
+          "tier": 0,
+          "high": true,
+          "selected": true
+        },
+        {
+          "id": 0,
+          "label": "G1 · DT_SIG_065",
+          "signal_id": "DT_SIG_065",
+          "signal_index": 64,
+          "x": -381.82091811,
+          "y": 287.89131333,
+          "score": 1.35997629,
+          "probability": 0.44200501,
+          "travel_min": 2.51510253,
+          "remaining_fuel_min": 267.23501134,
+          "etr_remaining_min": 3651.69488257,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 15,
+          "label": "G16 · DT_SIG_050",
+          "signal_id": "DT_SIG_050",
+          "signal_index": 49,
+          "x": -23.63215987,
+          "y": -142.49617667,
+          "score": -1.69494975,
+          "probability": 0.02083002,
+          "travel_min": 1.6684451,
+          "remaining_fuel_min": 274.47441629,
+          "etr_remaining_min": 1239.15860611,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 20,
+          "label": "G21 · DT_SIG_078",
+          "signal_id": "DT_SIG_078",
+          "signal_index": 77,
+          "x": 9.6938992,
+          "y": -227.39089667,
+          "score": -4.15407753,
+          "probability": 0.00178116,
+          "travel_min": 1.72882104,
+          "remaining_fuel_min": 277.56136725,
+          "etr_remaining_min": 1239.15860611,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 14,
+          "label": "G15 · DT_SIG_095",
+          "signal_id": "DT_SIG_095",
+          "signal_index": 94,
+          "x": -55.65035058,
+          "y": -60.30968667,
+          "score": -6.95264053,
+          "probability": 0.00010847,
+          "travel_min": 1.77578995,
+          "remaining_fuel_min": 281.10646289,
+          "etr_remaining_min": 1239.15860611,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 16,
+          "label": "G17 · DT_SIG_071",
+          "signal_id": "DT_SIG_071",
+          "signal_index": 70,
+          "x": -86.94085515,
+          "y": 22.55109733,
+          "score": -7.8421793,
+          "probability": 4.456e-05,
+          "travel_min": 1.88284604,
+          "remaining_fuel_min": 281.68881723,
+          "etr_remaining_min": 1239.15860611,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        }
+      ],
+      "candidate_count": 6,
+      "displayed_probability_mass": 1.00000004,
+      "learned": true,
+      "score_type": "actor logit",
+      "interpretation": "Preferences among feasible candidates; displayed scores do not establish why an action improves outcomes.",
+      "same_state_rule_target": 0,
+      "same_state_rule": {
+        "id": 0,
+        "label": "G1 · DT_SIG_065",
+        "signal_id": "DT_SIG_065",
+        "high": true,
+        "travel_min": 2.51510253,
+        "remaining_fuel_min": 267.23501134,
+        "etr_remaining_min": 3651.69488257
+      },
+      "actual_choice": {
+        "id": 13,
+        "label": "G14 · DT_SIG_052",
+        "signal_id": "DT_SIG_052",
+        "high": true,
+        "travel_min": 1.16962219,
+        "remaining_fuel_min": 273.50029513,
+        "etr_remaining_min": 2509.22760161
+      },
+      "differs_from_same_state_rule": true,
+      "comparison_status": "Rule scores recomputed on the same pre-action AI state; not a causal rollout of the alternative action."
+    },
+    "first_dispatch_divergence": {
+      "storm_seed": 20000,
+      "policy": "joint_hard_both",
+      "t": 13.1248308,
+      "kind": "dispatch",
+      "vehicle": 0,
+      "selected": 50,
+      "selected_label": "DT_SIG_051",
+      "selected_signal_index": 50,
+      "candidates": [
+        {
+          "id": 50,
+          "label": "DT_SIG_051",
+          "signal_id": "DT_SIG_051",
+          "signal_index": 50,
+          "x": 142.33928451,
+          "y": -77.42127867,
+          "score": -47.1593132,
+          "probability": 0.20252578,
+          "travel_min": 1.14139332,
+          "remaining_fuel_min": null,
+          "etr_remaining_min": 2617.11742108,
+          "tier": 0,
+          "high": true,
+          "selected": true
+        },
+        {
+          "id": 53,
+          "label": "DT_SIG_054",
+          "signal_id": "DT_SIG_054",
+          "signal_index": 53,
+          "x": 1103.64219294,
+          "y": 141.83481133,
+          "score": -47.23355865,
+          "probability": 0.18803379,
+          "travel_min": 2.51510253,
+          "remaining_fuel_min": null,
+          "etr_remaining_min": 3029.99266742,
+          "tier": 2,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 96,
+          "label": "DT_SIG_097",
+          "signal_id": "DT_SIG_097",
+          "signal_index": 96,
+          "x": 224.4498166,
+          "y": -45.41994867,
+          "score": -47.37628174,
+          "probability": 0.16302422,
+          "travel_min": 1.26611867,
+          "remaining_fuel_min": null,
+          "etr_remaining_min": 2617.11742108,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 51,
+          "label": "DT_SIG_052",
+          "signal_id": "DT_SIG_052",
+          "signal_index": 51,
+          "x": 307.7207131,
+          "y": -13.25280867,
+          "score": -47.68901062,
+          "probability": 0.11924376,
+          "travel_min": 1.39011459,
+          "remaining_fuel_min": null,
+          "etr_remaining_min": 2617.11742108,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 62,
+          "label": "DT_SIG_063",
+          "signal_id": "DT_SIG_063",
+          "signal_index": 62,
+          "x": -252.73529479,
+          "y": -41.23048267,
+          "score": -49.59536362,
+          "probability": 0.01772218,
+          "travel_min": 0.49889239,
+          "remaining_fuel_min": null,
+          "etr_remaining_min": 1347.04842558,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        },
+        {
+          "id": 98,
+          "label": "DT_SIG_099",
+          "signal_id": "DT_SIG_099",
+          "signal_index": 98,
+          "x": -220.16642266,
+          "y": -124.06915867,
+          "score": -49.64764786,
+          "probability": 0.01681939,
+          "travel_min": 0.6232923,
+          "remaining_fuel_min": null,
+          "etr_remaining_min": 1347.04842558,
+          "tier": 0,
+          "high": true,
+          "selected": false
+        }
+      ],
+      "candidate_count": 30,
+      "displayed_probability_mass": 0.70736912,
+      "learned": true,
+      "score_type": "actor logit",
+      "interpretation": "Preferences among feasible candidates; displayed scores do not establish why an action improves outcomes.",
+      "same_state_rule_target": 53,
+      "same_state_rule": {
+        "id": 53,
+        "label": "DT_SIG_054",
+        "signal_id": "DT_SIG_054",
+        "high": true,
+        "travel_min": 2.51510253,
+        "remaining_fuel_min": null,
+        "etr_remaining_min": 3029.99266742
+      },
+      "actual_choice": {
+        "id": 50,
+        "label": "DT_SIG_051",
+        "signal_id": "DT_SIG_051",
+        "high": true,
+        "travel_min": 1.14139332,
+        "remaining_fuel_min": null,
+        "etr_remaining_min": 2617.11742108
+      },
+      "differs_from_same_state_rule": true,
+      "comparison_status": "Rule scores recomputed on the same pre-action AI state; not a causal rollout of the alternative action."
+    },
+    "failure_storm": {
+      "storm_seed": 20001,
+      "reference_weighted_dark_h": 3644.74220115,
+      "joint_weighted_dark_h": 3659.87484913,
+      "fuel_weighted_dark_h": 3667.91299211,
+      "joint_change_h": 15.13264799,
+      "fuel_change_h": 23.17079096
+    }
+  },
+  "historical_v32": {
+    "status": "Historical v3.2 legacy-event/observation study; separate from current batched Stage C–D",
+    "storms": "9000–9099",
+    "training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "reference": {
+      "high": 70.4492334,
+      "low": 87.32107301,
+      "tier0": 28.87197168,
+      "tier1": 65.71193808,
+      "tier2": 63.18639664,
+      "J": 3198.2076054,
+      "fuel_dark": 157.7703064,
+      "outages": 101.16,
+      "dark_high_h": 219.68398401
+    },
+    "joint_rl": {
+      "high": 71.51974411,
+      "low": 52.03890172,
+      "fuel_dark": 123.55864583,
+      "outages": 146.28666667,
+      "J": 3164.40393856,
+      "dark_high_h": 220.22628106
+    },
+    "total_fuel_dark_reduction_pct": 21.68447368,
+    "ordinary_fuel_dark_reduction_pct": 40.40510506,
+    "outage_count_change_pct": 44.60919995,
+    "atc_info_vs_atc_pct_reference_E": 0.21962431,
+    "atc_info_conditional_storm_ci95_half": 0.14710179,
+    "main_8_generator_boundary": {
+      "reference_weighted_dark_h": 5714.76246534,
+      "joint_rl_weighted_dark_h": 5717.34830262,
+      "joint_rl_vs_atc_pct_reference_E": 0.16257697,
+      "reference_fuel_dark_weighted_h": 0.0,
+      "joint_rl_fuel_dark_weighted_h": 0.0,
+      "interpretation": "Near-equal or slightly worse RL performance in this historical 8-generator setting; a model-specific boundary, not proof of no possible learning benefit."
+    },
+    "units": "fuel_dark/high/low are weighted signal-hours; outages is events per storm. Not energy Wh.",
+    "source": "outputs/v32_python_2026-11-18/fuel_scarce/fuel_breakdown.json",
+    "source_sha256": "0a54345ae874b1aec31006eb04062ad568bc5c06e6624a4284a5662ad2d9cb3e",
+    "rules_source": "outputs/v32_python_2026-11-18/fuel_scarce/rules_test.csv",
+    "rules_source_sha256": "7e56db88f50978c185f2dfb5ea50e25e37a7b60c7e8b687dbf4169996afb19dd",
+    "interpretation": "More interruption events can coexist with less accumulated lost service because duration and priority weighting differ. These summaries do not prove a cascade-prevention mechanism or causal use of noisy ETR."
+  },
+  "definitions": {
+    "fuel_interruption": "Positive-duration loss of generator-supported signal service while the grid remains out; intervals stop at refuelling, grid return, or the finite 72-hour horizon.",
+    "duration_summary": "Unweighted event-duration summaries pooled across positive-duration spells in five storms. Values are observed within the finite service horizon, not complete hardware downtime.",
+    "priority_weighting": "Priority 1 fuel-dark time has weight 3; ordinary fuel-dark time has weight 1. Total fuel-dark is their sum."
+  },
+  "limitations": [
+    "Same-state rule disagreement identifies a decision difference, not the causal contribution of one feature.",
+    "Outcome comparisons use complete matched storms; state trajectories can diverge after different actions.",
+    "Fuel-out counts include all depletion events; positive-duration spell counts omit instantaneous zero-duration events.",
+    "Observed interruption durations can end at grid return or the finite horizon.",
+    "The five-storm sample does not replace the completed 50-storm, three-seed study.",
+    "No explicit fuel WAIT action and zero-interruption refuelling remain model assumptions."
+  ],
+  "provenance": {
+    "engine_sha256": "da8c8b2376693337bad822b93b832725f55626d41419a24e39dc26c6fa566a5b",
+    "observer_script_sha256": "53cf6b085623a5c3bb0e358b09c08fb85328e294fd4212404e76a2e1a3b85b13",
+    "reserved_confirmation_storms_used": false,
+    "actor_true_future_access": false,
+    "privileged_featurizer_runtime_guard_passed": true,
+    "actor_check": "Every learned episode replaced the privileged featurizer with a function that raises. All fifteen episodes completed; greedy actor and decision recording never called it."
+  }
+}
