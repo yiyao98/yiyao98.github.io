@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An AI for Mobility project applying reinforcement learning to post-storm traffic signal restoration, with real training records and an interactive policy replay.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0e293e">
+  <title>Post-storm signal restoration — Yiyao Xu</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <a class="p-skip" href="#project-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="monogram" aria-hidden="true">YX</span>Yiyao Xu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a class="active is-active" href="project.html" aria-current="page">Project</a>
+        <a href="index.html#demo">Demo</a>
+        <a href="index.html#materials">Materials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="project-main" id="project-content">
+    <div class="container">
+      <section class="p-hero" aria-labelledby="p-title">
+        <p class="p-eyebrow">AI for Mobility · Final course project · December 2026</p>
+        <h1 id="p-title">Learning and information for post-storm signal restoration</h1>
+        <p class="p-deck">Can learned dispatch and refuelling decisions reduce traffic signal service loss under the same storm and resource constraints?</p>
+        <p class="p-authors">Yiyao Xu <span aria-hidden="true">·</span> Yuechen Guo</p>
+        <div class="p-actions">
+          <a class="p-primary" href="demo/index.html" target="_blank" rel="noopener">Explore the recorded demo</a>
+          <a class="p-text-link" href="materials/report.pdf" target="_blank" rel="noopener">Read the technical report</a>
+        </div>
+      </section>
+
+      <section class="p-section p-overview" aria-labelledby="p-question">
+        <div>
+          <p class="p-eyebrow">The operational question</p>
+          <h2 id="p-question">Which signal should receive the next visit?</h2>
+          <p>A storm can interrupt power at many intersections at once. Temporary generators restore service before grid power returns, but each unit serves one signal at a time. Transport and repeated fuel service also consume limited resources.</p>
+          <p>This project connects target choices to physical execution and subsequent signal service. It compares transparent operating rules with policies trained to rank feasible targets.</p>
+        </div>
+        <div class="p-setting">
+          <h3>Study setting</h3>
+          <dl>
+            <div><dt>114</dt><dd>proxy signal locations</dd></div>
+            <div><dt>72 h</dt><dd>recovery horizon</dd></div>
+            <div><dt>24</dt><dd>temporary generators</dd></div>
+            <div><dt>3 + 1</dt><dd>transport and fuel trucks</dd></div>
+          </dl>
+          <p class="p-note">Selected Tampa study geography with synthetic outage and restoration scenarios. The fleet represents a fuel-capacity stress experiment, rather than a verified agency fleet plan.</p>
+        </div>
+      </section>
+
+      <section class="p-section" aria-labelledby="p-ai">
+        <p class="p-eyebrow">The AI application</p>
+        <h2 id="p-ai">Learning to rank feasible actions</h2>
+        <p class="p-section-lead">At each decision event, a neural actor scores legal dispatch or refuelling targets. The physical simulator then executes the chosen action and measures its effect on signal service.</p>
+        <ol class="p-method">
+          <li><h3>Observe</h3><p>Current signal status, priorities, resource locations, fuel time and released restoration estimates.</p></li>
+          <li><h3>Filter</h3><p>Physical eligibility, hard dispatch priority and the common six-candidate fuel shortlist.</p></li>
+          <li><h3>Score</h3><p>A trained PPO actor ranks the legal targets; greedy deployment selects the highest score.</p></li>
+          <li><h3>Execute</h3><p>Travel, connection and fuel service advance the simulation to its next physical event.</p></li>
+        </ol>
+        <div class="p-two-column">
+          <div><h3>Training</h3><p>Behaviour cloning initializes the policies using 64 demonstration storms and 20 epochs. PPO then runs for 200 iterations, with 32 rollout episodes per iteration. Six conditions and three training seeds produce 18 completed runs.</p></div>
+          <div><h3>Information at deployment</h3><p>A privileged critic can use true restoration times during training. Greedy deployment uses actor observations only and never calls that critic. Displayed action preferences describe the policy’s ranking, not probabilities of successful recovery.</p></div>
+        </div>
+      </section>
+
+      <section class="p-section" aria-labelledby="p-results">
+        <p class="p-eyebrow">Completed development study</p>
+        <h2 id="p-results">Learning the fuel sequence reduced mean service loss</h2>
+        <p class="p-section-lead">Frozen final-iteration policies were evaluated on the same 50 development storms across three training seeds. The main comparisons share the physical simulator, dispatch-priority filter and fuel shortlist.</p>
+        <p class="p-note">The rule-based baseline uses Information Score for dispatch and ATC for refuelling. ATC ranks fuel visits by priority, fuel urgency and travel time.</p>
+        <div class="p-table-wrap">
+          <table class="p-results-table">
+            <caption>Average weighted dark signal-hours per storm. Lower is better.</caption>
+            <thead><tr><th scope="col">Policy</th><th scope="col">Dispatch / refuelling choice</th><th scope="col">Weighted dark hours</th><th scope="col">Reduction vs. rule</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Rule-based baseline</th><td>Fixed dispatch / fixed refuelling</td><td>3,401.33</td><td>Baseline</td></tr>
+              <tr><th scope="row">Joint PPO</th><td>Learned dispatch / learned refuelling</td><td>3,369.71</td><td>0.93%</td></tr>
+              <tr class="p-highlight"><th scope="row">Fuel-only PPO</th><td>Fixed dispatch / learned refuelling</td><td>3,364.82</td><td>1.07%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p-result-summary"><strong>36.51 fewer weighted signal-hours per storm</strong> for fuel-only PPO relative to the rule-based baseline mean.</p>
+        <p class="p-note">These reductions use differences of policy means divided by the rule mean. The validation plots use a separate metric scaled by reference generator benefit. Reusing the same 50 storms across seeds does not create 150 independent storms.</p>
+        <p>Fuel-only learning has the lowest mean loss in this setting. The result motivates examining which operating decision benefits from learning; it does not establish a universal advantage of fuel-only control.</p>
+      </section>
+
+      <section class="p-section p-two-column" aria-label="Policy behaviour and failure evidence">
+        <div>
+          <p class="p-eyebrow">Observed behaviour</p>
+          <h2>Counts alone miss the duration of lost service</h2>
+          <p>In five fixed development storms using training seed 1, Joint PPO produced more fuel-depletion events per storm: <strong>88.8 to 132.4</strong>. Yet weighted fuel-dark time fell from <strong>149.84 to 112.54 hours</strong>, and the mean observed positive interruption shortened from <strong>68.8 to 29.9 minutes</strong>.</p>
+          <p class="p-note">This descriptive replay subset is separate from the full 50-storm performance study. Observed interruption spells end at refuelling, grid return or the 72-hour horizon.</p>
+        </div>
+        <div class="p-failure">
+          <p class="p-eyebrow">A retained failure</p>
+          <h2>Average improvement leaves storm-level risk</h2>
+          <p>In development storm 20001, Joint PPO increased weighted dark time by <strong>15.13 hours</strong> relative to the rule.</p>
+          <p>The study retains this failure. Behavioural observations support a comparison of choices and service outcomes; they do not identify the causal effect of an individual input feature or prove cascading-outage prevention.</p>
+        </div>
+      </section>
+
+      <section class="p-section p-demo-section" aria-labelledby="p-demo-title">
+        <div>
+          <p class="p-eyebrow">Explore the evidence</p>
+          <h2 id="p-demo-title">Follow one policy through a complete recovery</h2>
+          <p>The interactive HTML includes a complete 72-hour recording for development storm 20000 and training seed 1. Compare the rule, Joint PPO and fuel-only PPO; inspect actual candidate rankings; then explore training records, aggregate results and failure cases.</p>
+          <p class="p-note">The website replays stored outputs produced by saved iteration-200 actors. It performs no new model inference. New inference belongs to the separate local simulator.</p>
+        </div>
+        <a class="p-primary" href="demo/index.html" target="_blank" rel="noopener">Open the interactive replay</a>
+      </section>
+
+      <section class="p-section" aria-labelledby="p-materials">
+        <p class="p-eyebrow">Project materials</p>
+        <h2 id="p-materials">Read the method and evaluation</h2>
+        <div class="p-resources">
+          <a href="materials/slides.pdf" target="_blank" rel="noopener"><strong>Presentation PDF</strong><span>27 slides with training and behaviour evidence</span><span class="p-format">PDF</span></a>
+          <a href="materials/slides.pptx" download><strong>Editable presentation</strong><span>PowerPoint source for the final course presentation</span><span class="p-format">PPTX</span></a>
+          <a href="materials/report.pdf" target="_blank" rel="noopener"><strong>Technical report</strong><span>Model, learning objective, protocol and reproducibility</span><span class="p-format">PDF · 6 pages</span></a>
+        </div>
+      </section>
+
+      <section class="p-section p-boundary" aria-labelledby="p-scope">
+        <h2 id="p-scope">Scope and next validation</h2>
+        <p>The findings apply to the stated synthetic recovery scenarios, six-hour generator runtime and zero-interruption refuelling assumptions. Operational priorities, equipment endurance and refuelling procedures require agency verification. The reserved final confirmation storms remain unused in this course delivery.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="p-footer"><div class="container"><a href="index.html">Yiyao Xu</a><span>Post-storm signal restoration · Course project, December 2026</span></div></footer>
+</body>
+</html>
